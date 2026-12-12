@@ -1,0 +1,16 @@
+{
+  "name": "talentbridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TalentBridge — AI-powered human capital exchange. Premium black & orange frontend (demo build).",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "validate": "node scripts/validate.mjs",
+    "check": "node --check script.js && node scripts/validate.mjs"
+  }
+}

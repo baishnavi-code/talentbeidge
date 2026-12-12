@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TalentBridge — AI-powered talent matching</title>
+  <meta name="description" content="TalentBridge is an AI-powered human capital exchange that connects skilled people with companies through evidence-based skill matching.">
+  <meta name="theme-color" content="#080808">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="TalentBridge — Connecting Talent with Opportunity">
+  <meta property="og:description" content="An AI-powered human capital exchange for people who want better work and teams who need the right person.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF6B00'/%3E%3Cpath d='M7 22v-5.5A7.5 7.5 0 0 1 14.5 9h3a7.5 7.5 0 0 1 7.5 7.5V22M7 22h18' stroke='%23080808' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Inline icon sprite: one copy of each icon, reused throughout the page. -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 32 32">
+      <rect x="1" y="1" width="30" height="30" rx="8" fill="#FF6B00"/>
+      <path d="M7 22v-5.5A7.5 7.5 0 0 1 14.5 9h3a7.5 7.5 0 0 1 7.5 7.5V22M7 22h18" stroke="#080808" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+      <path d="M12.5 22v-3.5a2.5 2.5 0 0 1 5 0V22" stroke="#080808" stroke-width="2" stroke-linecap="round" fill="none" opacity=".45"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 20 20"><path d="M10 16V5M5 10l5-5 5 5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 20 20"><path d="m4 10.5 4 4 8-9"/></symbol>
+    <symbol id="i-search" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="m13 13 3.5 3.5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 4v8h8"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.8M17 14.2a5 5 0 0 1 3.5 4.8"/></symbol>
+    <symbol id="i-growth" viewBox="0 0 24 24"><path d="M4 17l5-5 3.5 3.5L20 8"/><path d="M15 8h5v5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v4.5M10 6.4v.1"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 20 20"><path d="M10 17s5.5-4.7 5.5-9a5.5 5.5 0 1 0-11 0c0 4.3 5.5 9 5.5 9Z"/><circle cx="10" cy="8" r="2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 20 20"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="m3.5 6 6.5 5 6.5-5"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.925.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="site-header" id="site-header">
+    <div class="wrap nav-shell">
+      <a class="brand" href="#home" aria-label="TalentBridge — home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-logo"></use></svg>
+        <span class="brand-word">TalentBridge</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link is-active" href="#home" aria-current="page">Home</a>
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#how-it-works">How It Works</a>
+        <a class="nav-link" href="#for-seekers">For Job Seekers</a>
+        <a class="nav-link" href="#for-companies">For Companies</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost btn-sm" href="#demo-note">Login</a>
+        <a class="btn btn-primary btn-sm" href="#get-started">
+          Get Started
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+        </a>
+      </div>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-screen menu for tablet and mobile screens. -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+    <nav class="mobile-nav" aria-label="Mobile">
+      <a class="mobile-link" href="#home"><span>01</span>Home</a>
+      <a class="mobile-link" href="#features"><span>02</span>Features</a>
+      <a class="mobile-link" href="#how-it-works"><span>03</span>How It Works</a>
+      <a class="mobile-link" href="#for-seekers"><span>04</span>For Job Seekers</a>
+      <a class="mobile-link" href="#for-companies"><span>05</span>For Companies</a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <div class="mobile-actions">
+        <a class="btn btn-outline" href="#demo-note">Login</a>
+        <a class="btn btn-primary" href="#get-started">Get Started</a>
+      </div>
+      <p class="mobile-note">AI-powered human capital exchange · Demo build</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-enter style="--i:0">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            AI-powered human capital exchange
+          </p>
+
+          <h1 class="hero-title" id="hero-title" data-enter style="--i:1">
+            <span class="title-line">Connecting Talent</span>
+            <span class="title-line">with <span class="accent">Opportunity.</span></span>
+          </h1>
+
+          <p class="hero-lede" data-enter style="--i:2">
+            TalentBridge uses AI to connect skilled individuals with the right companies,
+            creating smarter career opportunities and better workforce connections.
+          </p>
+
+          <div class="hero-actions" data-enter style="--i:3">
+            <a class="btn btn-primary" href="#get-started">
+              Get Started
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+            <a class="btn btn-outline" href="#for-seekers">
+              Explore Jobs
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+          </div>
+
+          <div class="hero-proof" data-enter style="--i:4">
+            <div class="proof-stats">
+              <div class="proof-item">
+                <span class="proof-num" data-count="12400" data-suffix="+">12,400+</span>
+                <span class="proof-label">Verified profiles</span>
+              </div>
+              <div class="proof-item">
+                <span class="proof-num" data-count="860" data-suffix="+">860+</span>
+                <span class="proof-label">Hiring teams</span>
+              </div>
+              <div class="proof-item">
+                <span class="proof-num" data-count="94" data-suffix="%">94%</span>
+                <span class="proof-label">Match relevance</span>
+              </div>
+            </div>
+            <span class="demo-chip" title="Illustrative sample data, not live platform metrics">
+              <span class="demo-dot" aria-hidden="true"></span>
+              Illustrative demo data
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual" data-enter style="--i:2">
+          <figure class="console">
+            <div class="console-top">
+              <div class="console-brand">
+                <svg class="console-mark" aria-hidden="true"><use href="#i-logo"></use></svg>
+                <span>Match engine</span>
+              </div>
+              <span class="console-status"><span class="status-dot" aria-hidden="true"></span>Demo preview</span>
+            </div>
+
+            <div class="console-role">
+              <div class="role-main">
+                <p class="role-label">Role brief</p>
+                <p class="role-title">Senior Frontend Engineer</p>
+                <p class="role-meta">Series B · Remote · $140k–$170k</p>
+              </div>
+              <span class="role-badge">Open role</span>
+            </div>
+
+            <div class="console-query">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <span class="query-text">Senior frontend · React · design systems</span>
+              <span class="kbd" aria-hidden="true">⌘ K</span>
+            </div>
+
+            <ul class="console-list">
+              <li class="candidate is-top">
+                <span class="avatar" aria-hidden="true">AR</span>
+                <div class="candidate-main">
+                  <div class="candidate-name">Aarav Rao <span class="candidate-meta">6 yrs · Bengaluru</span></div>
+                  <div class="candidate-tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Design systems</span></div>
+                  <div class="score-track" aria-hidden="true"><span class="score-fill" style="--score:96%;--delay:.35s"></span></div>
+                </div>
+                <div class="match"><strong>96<span>%</span></strong><small>match</small></div>
+              </li>
+              <li class="candidate">
+                <span class="avatar" aria-hidden="true">MK</span>
+                <div class="candidate-main">
+                  <div class="candidate-name">Meera Khan <span class="candidate-meta">4 yrs · Pune</span></div>
+                  <div class="candidate-tags"><span class="tag">Next.js</span><span class="tag">GraphQL</span><span class="tag">Testing</span></div>
+                  <div class="score-track" aria-hidden="true"><span class="score-fill" style="--score:91%;--delay:.5s"></span></div>
+                </div>
+                <div class="match"><strong>91<span>%</span></strong><small>match</small></div>
+              </li>
+              <li class="candidate">
+                <span class="avatar" aria-hidden="true">SI</span>
+                <div class="candidate-main">
+                  <div class="candidate-name">Sam Iyer <span class="candidate-meta">5 yrs · Remote</span></div>
+                  <div class="candidate-tags"><span class="tag">Vue</span><span class="tag">A11y</span><span class="tag">Design systems</span></div>
+                  <div class="score-track" aria-hidden="true"><span class="score-fill" style="--score:84%;--delay:.65s"></span></div>
+                </div>
+                <div class="match"><strong>84<span>%</span></strong><small>match</small></div>
+              </li>
+            </ul>
+
+            <div class="console-foot">
+              <span>1,284 profiles · demo data</span>
+              <a class="console-link" href="#for-companies">
+                Open shortlist
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </a>
+            </div>
+            <figcaption class="sr-only">Illustrative match console. Candidate names, scores and role details are demo data.</figcaption>
+          </figure>
+
+          <div class="evidence-card" aria-hidden="true">
+            <div class="evidence-top">
+              <span class="evidence-check"><svg class="icon"><use href="#i-check"></use></svg></span>
+              12 signals checked
+            </div>
+            <p class="evidence-title">Skills verified</p>
+            <p class="evidence-sub">React · TypeScript · A11y</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section features" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div data-reveal>
+            <p class="section-kicker">01 / Platform</p>
+            <h2 id="features-title">Everything You Need to Grow</h2>
+          </div>
+          <p class="section-lede" data-reveal style="--i:1">
+            A skill-first system for both sides of hiring: people who want better work,
+            and teams who need the right person in the room.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <!-- Card 1: AI matching -->
+          <article class="feature-card" data-reveal>
+            <div class="feature-stage" aria-hidden="true">
+              <div class="stage-meta"><span>Match result</span><span class="stage-chip">Role fit</span></div>
+              <div class="match-ui">
+                <div class="ring" style="--p:96">
+                  <div class="ring-inner"><strong>96</strong><span>%</span></div>
+                </div>
+                <div class="evidence-list">
+                  <div class="evidence-row"><span class="evidence-dot"></span>React · 7 yrs</div>
+                  <div class="evidence-row"><span class="evidence-dot"></span>Design systems · 4 yrs</div>
+                  <div class="evidence-row"><span class="evidence-dot"></span>TypeScript · 6 yrs</div>
+                </div>
+              </div>
+            </div>
+            <div class="feature-body">
+              <div class="feature-head">
+                <span class="feature-icon"><svg class="icon"><use href="#i-spark"></use></svg></span>
+                <h3>AI-Powered Matching</h3>
+                <span class="feature-index">01</span>
+              </div>
+              <p>Rank people on evidence, not keyword luck. TalentBridge reads skills, projects and experience to put the strongest fits first.</p>
+            </div>
+          </article>
+
+          <!-- Card 2: Skill analysis -->
+          <article class="feature-card" data-reveal style="--i:1">
+            <div class="feature-stage" aria-hidden="true">
+              <div class="stage-meta"><span>Skill scan</span><span class="stage-chip">Updated now</span></div>
+              <div class="skill-list">
+                <div class="skill-row" style="--val:92%;--i:0">
+                  <div class="skill-line"><span>React</span><span>92</span></div>
+                  <div class="skill-bar"><span></span></div>
+                </div>
+                <div class="skill-row" style="--val:88%;--i:1">
+                  <div class="skill-line"><span>TypeScript</span><span>88</span></div>
+                  <div class="skill-bar"><span></span></div>
+                </div>
+                <div class="skill-row" style="--val:64%;--i:2">
+                  <div class="skill-line"><span>Design ops <em class="gap-tag">Gap</em></span><span>64</span></div>
+                  <div class="skill-bar"><span></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="feature-body">
+              <div class="feature-head">
+                <span class="feature-icon"><svg class="icon"><use href="#i-radar"></use></svg></span>
+                <h3>Smart Skill Analysis</h3>
+                <span class="feature-index">02</span>
+              </div>
+              <p>See what you are strong at, what is missing for the role you want, and the shortest path to close the gap.</p>
+            </div>
+          </article>
+
+          <!-- Card 3: Talent discovery -->
+          <article class="feature-card" data-reveal style="--i:2">
+            <div class="feature-stage" aria-hidden="true">
+              <div class="stage-meta"><span>Talent pool</span><span class="stage-chip">1,284</span></div>
+              <div class="mini-list">
+                <div class="mini-row">
+                  <span class="avatar avatar-xs">AR</span>
+                  <div class="mini-row-copy"><strong>Aarav Rao</strong><span>React · TypeScript</span></div>
+                  <span class="mini-score">96%</span>
+                </div>
+                <div class="mini-row">
+                  <span class="avatar avatar-xs">MK</span>
+                  <div class="mini-row-copy"><strong>Meera Khan</strong><span>Next.js · GraphQL</span></div>
+                  <span class="mini-score">91%</span>
+                </div>
+                <div class="mini-more">
+                  <span>+ 3 more strong matches</span>
+                  <svg class="icon"><use href="#i-arrow"></use></svg>
+                </div>
+              </div>
+            </div>
+            <div class="feature-body">
+              <div class="feature-head">
+                <span class="feature-icon"><svg class="icon"><use href="#i-users"></use></svg></span>
+                <h3>Talent Discovery</h3>
+                <span class="feature-index">03</span>
+              </div>
+              <p>Give hiring teams a shortlist that reads like it was hand-picked, filtered by skills, seniority and intent.</p>
+            </div>
+          </article>
+
+          <!-- Card 4: Career growth -->
+          <article class="feature-card" data-reveal style="--i:3">
+            <div class="feature-stage" aria-hidden="true">
+              <div class="stage-meta"><span>Growth path</span><span class="stage-chip">12 weeks</span></div>
+              <div class="path">
+                <div class="path-node is-done"><span class="path-dot"></span><strong>Learn</strong><small>Design systems</small></div>
+                <div class="path-node is-current"><span class="path-dot"></span><strong>Apply</strong><small>3 matches</small></div>
+                <div class="path-node"><span class="path-dot"></span><strong>Offer</strong><small>Next step</small></div>
+              </div>
+              <p class="path-note"><span class="status-dot"></span>Portfolio review · Friday</p>
+            </div>
+            <div class="feature-body">
+              <div class="feature-head">
+                <span class="feature-icon"><svg class="icon"><use href="#i-growth"></use></svg></span>
+                <h3>Career Growth</h3>
+                <span class="feature-index">04</span>
+              </div>
+              <p>Turn a match into a plan: recommended learning, portfolio projects and roles that stretch you in the right direction.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section how" id="how-it-works" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div data-reveal>
+            <p class="section-kicker">02 / How it works</p>
+            <h2 id="how-title">Your Journey Starts Here</h2>
+          </div>
+          <p class="section-lede" data-reveal style="--i:1">
+            Three steps from a blank profile to a conversation with the right team.
+            No keyword games, no endless applications.
+          </p>
+        </div>
+
+        <div class="steps">
+          <!-- Step 1 -->
+          <article class="step" data-reveal>
+            <div class="step-top"><span class="step-num">01</span><span class="step-rule" aria-hidden="true"></span></div>
+            <div class="step-preview" aria-hidden="true">
+              <div class="mini-person">
+                <span class="avatar avatar-sm">AR</span>
+                <div><strong>Aarav Rao</strong><span>Frontend engineer</span></div>
+              </div>
+              <div class="mini-chips"><span>React</span><span>TypeScript</span><span>Node</span></div>
+              <div class="mini-strength"><span>Profile strength</span><strong>82%</strong></div>
+              <div class="mini-bar"><span style="--val:82%"></span></div>
+            </div>
+            <h3>Create Your Profile</h3>
+            <p>Add your skills, experience and the kind of work you want next. The more evidence you give, the sharper your matches.</p>
+          </article>
+
+          <!-- Step 2 -->
+          <article class="step" data-reveal style="--i:1">
+            <div class="step-top"><span class="step-num">02</span><span class="step-rule" aria-hidden="true"></span></div>
+            <div class="step-preview" aria-hidden="true">
+              <div class="mini-match">
+                <div class="ring ring-sm" style="--p:94">
+                  <div class="ring-inner"><strong>94</strong><span>%</span></div>
+                </div>
+                <div class="mini-match-copy">
+                  <strong>3 strong matches</strong>
+                  <span>Senior FE · Platform · Design systems</span>
+                  <div class="mini-bar mini-bar-spaced"><span style="--val:94%"></span></div>
+                </div>
+              </div>
+            </div>
+            <h3>AI Finds Your Match</h3>
+            <p>The match engine compares your profile with open roles and ranks the ones where your skills carry the most weight.</p>
+          </article>
+
+          <!-- Step 3 -->
+          <article class="step" data-reveal style="--i:2">
+            <div class="step-top"><span class="step-num">03</span><span class="step-rule" aria-hidden="true"></span></div>
+            <div class="step-preview" aria-hidden="true">
+              <div class="mini-messages">
+                <div class="mini-message">
+                  <span class="msg-dot"></span>
+                  <div><strong>Northstar Labs</strong><p>Your profile is a 96% fit for Senior Frontend.</p></div>
+                  <span class="msg-time">2h</span>
+                </div>
+                <div class="mini-message">
+                  <span class="msg-dot msg-dot-dim"></span>
+                  <div><strong>Arc &amp; Co.</strong><p>Can we talk about the platform role?</p></div>
+                  <span class="msg-time">1d</span>
+                </div>
+              </div>
+            </div>
+            <h3>Connect and Grow</h3>
+            <p>Start a conversation with a team that fits, then use your skill gaps as a map for what to learn next.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOR JOB SEEKERS ============ -->
+    <section class="section seekers" id="for-seekers" aria-labelledby="seekers-title">
+      <div class="wrap split">
+        <div class="split-copy" data-reveal>
+          <p class="section-kicker">03 / For job seekers</p>
+          <h2 id="seekers-title">Your Skills Deserve the Right Opportunity</h2>
+          <p class="split-lede">
+            Stop guessing which roles are worth your time. See where your experience
+            actually fits, and what to build next.
+          </p>
+          <ul class="checklist">
+            <li><span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>Create a professional profile.</li>
+            <li><span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>Discover jobs matching your skills.</li>
+            <li><span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>Get personalized recommendations.</li>
+            <li><span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>Identify skill gaps.</li>
+            <li><span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>Connect with potential employers.</li>
+          </ul>
+          <a class="btn btn-primary" href="#get-started">
+            Find Your Opportunity
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+        </div>
+
+        <div class="profile-panel" data-reveal style="--i:1">
+          <div class="panel-top">
+            <span class="panel-label">Your profile</span>
+            <span class="panel-chip">Demo profile</span>
+          </div>
+          <div class="profile-head">
+            <span class="avatar avatar-lg">AR</span>
+            <div>
+              <p class="profile-name">Aarav Rao</p>
+              <p class="profile-role">Senior frontend engineer · 6 yrs</p>
+            </div>
+          </div>
+          <div class="meter-list">
+            <div class="meter-row">
+              <div class="meter-label"><span>React</span><span>92%</span></div>
+              <div class="meter"><span class="meter-fill" style="--val:92%"></span></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-label"><span>TypeScript</span><span>88%</span></div>
+              <div class="meter"><span class="meter-fill" style="--val:88%"></span></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-label"><span>Design systems</span><span>64%</span></div>
+              <div class="meter"><span class="meter-fill" style="--val:64%"></span></div>
+            </div>
+          </div>
+          <div class="gap-block">
+            <p class="gap-title">Skill gaps for your next role</p>
+            <div class="chip-row"><span class="chip-gap">Design ops</span><span class="chip-gap">Motion</span></div>
+          </div>
+          <div class="strength">
+            <div class="strength-copy"><span>Profile strength</span><strong>82%</strong></div>
+            <div class="strength-meter"><span style="--val:82%"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOR COMPANIES ============ -->
+    <section class="section band" id="for-companies" aria-labelledby="companies-title">
+      <div class="wrap split split-reverse">
+        <div class="shortlist-panel" data-reveal>
+          <div class="panel-top">
+            <span class="panel-label">Shortlist</span>
+            <span class="panel-chip">Sorted by skill fit</span>
+          </div>
+          <div class="panel-filters" aria-hidden="true">
+            <span class="filter is-on">Senior FE</span>
+            <span class="filter">Remote</span>
+            <span class="filter">5+ yrs</span>
+            <span class="filter">React</span>
+          </div>
+          <div class="shortlist">
+            <div class="shortlist-row">
+              <span class="avatar">AR</span>
+              <div class="shortlist-main">
+                <div class="shortlist-name">Aarav Rao <span>6 yrs · Bengaluru</span></div>
+                <div class="candidate-tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Design systems</span></div>
+                <div class="score-track"><span class="score-fill" style="--score:96%"></span></div>
+              </div>
+              <span class="shortlist-score">96%</span>
+            </div>
+            <div class="shortlist-row">
+              <span class="avatar">MK</span>
+              <div class="shortlist-main">
+                <div class="shortlist-name">Meera Khan <span>4 yrs · Pune</span></div>
+                <div class="candidate-tags"><span class="tag">Next.js</span><span class="tag">GraphQL</span><span class="tag">Testing</span></div>
+                <div class="score-track"><span class="score-fill" style="--score:91%"></span></div>
+              </div>
+              <span class="shortlist-score">91%</span>
+            </div>
+            <div class="shortlist-row">
+              <span class="avatar">SI</span>
+              <div class="shortlist-main">
+                <div class="shortlist-name">Sam Iyer <span>5 yrs · Remote</span></div>
+                <div class="candidate-tags"><span class="tag">Vue</span><span class="tag">A11y</span><span class="tag">Design systems</span></div>
+                <div class="score-track"><span class="score-fill" style="--score:84%"></span></div>
+              </div>
+              <span class="shortlist-score">84%</span>
+            </div>
+          </div>
+          <div class="panel-foot">
+            <span>3 of 1,284 profiles</span>
+            <span class="demo-chip"><span class="demo-dot" aria-hidden="true"></span>Demo data</span>
+          </div>
+        </div>
+
+        <div class="split-copy" data-reveal style="--i:1">
+          <p class="section-kicker">04 / For companies</p>
+          <h2 id="companies-title">Discover the Talent You Need</h2>
+          <p class="split-lede">
+            Brief the match engine once. Get a shortlist ranked by evidence, with the
+            reasoning behind every score.
+          </p>
+          <ul class="checklist">
+            <li><span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>Discover qualified candidates.</li>
+            <li><span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>Find talent based on skills.</li>
+            <li><span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>Reduce manual candidate searching.</li>
+            <li><span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>Connect with suitable professionals.</li>
+            <li><span class="check-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>Build stronger teams.</li>
+          </ul>
+          <a class="btn btn-primary" href="#get-started">
+            Find Talent
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CLOSING CTA ============ -->
+    <section class="get-started" id="get-started" aria-labelledby="get-started-title">
+      <div class="wrap">
+        <div class="cta-panel" data-reveal>
+          <div class="cta-copy">
+            <p class="section-kicker">Start here</p>
+            <h2 id="get-started-title">Make Your Next Move a Better Match.</h2>
+            <p>Whether you are looking for the next role or the next hire, start with skills, not keywords.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="#demo-note">
+              Get Started
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+            <a class="btn btn-outline" href="#how-it-works">See How It Works</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="#home" aria-label="TalentBridge — back to top">
+            <svg class="brand-mark" aria-hidden="true"><use href="#i-logo"></use></svg>
+            <span class="brand-word">TalentBridge</span>
+          </a>
+          <p>An AI-powered human capital exchange for people who want better work and teams who need the right person.</p>
+          <div class="socials" aria-label="Social media placeholders">
+            <span class="social" role="img" aria-label="LinkedIn placeholder" title="LinkedIn — placeholder"><svg class="icon icon-social"><use href="#i-linkedin"></use></svg></span>
+            <span class="social" role="img" aria-label="X placeholder" title="X — placeholder"><svg class="icon icon-social"><use href="#i-x"></use></svg></span>
+            <span class="social" role="img" aria-label="GitHub placeholder" title="GitHub — placeholder"><svg class="icon icon-social"><use href="#i-github"></use></svg></span>
+          </div>
+        </div>
+
+        <nav class="footer-col" aria-label="Platform links">
+          <h3>Platform</h3>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#home">Match engine</a></li>
+            <li><a href="#get-started">Get Started</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Audience links">
+          <h3>For you</h3>
+          <ul>
+            <li><a href="#for-seekers">For job seekers</a></li>
+            <li><a href="#for-companies">For companies</a></li>
+            <li><a href="#for-companies">Find talent</a></li>
+            <li><a href="#demo-note">Login</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <ul class="footer-contact">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><a href="mailto:hello@talentbridge.example">hello@talentbridge.example</a></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><span>Bengaluru, India</span></li>
+            <li class="contact-note">Contact details are placeholders for this prototype.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Login and Get Started lead here, so the demo is never mistaken for a live product. -->
+      <aside class="demo-note" id="demo-note" tabindex="-1" aria-labelledby="demo-note-title">
+        <span class="demo-note-icon"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg></span>
+        <div>
+          <p class="demo-note-title" id="demo-note-title">Prototype build</p>
+          <p>Accounts, login and AI matching are not live in this demo. Every profile, score and metric on this page is illustrative.</p>
+        </div>
+        <a class="demo-note-link" href="#for-seekers">Explore the experience <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      </aside>
+
+      <p class="footer-wordmark" aria-hidden="true">TalentBridge<span>.</span></p>
+
+      <div class="footer-bottom">
+        <p>© <span id="copyright-year">2026</span> TalentBridge. Front-end concept build.</p>
+        <a class="back-to-top" href="#home">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

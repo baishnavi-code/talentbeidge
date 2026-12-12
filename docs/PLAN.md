@@ -30,9 +30,28 @@ Premium black & orange (`#080808` / `#FF6B00`) front-end build, step by step.
 
 ## Status
 
-Frontend complete (demo build). Everything is labelled "demo / illustrative"
-where it depicts platform data — no fake-live claims.
+Frontend + local backend complete. Landing-page metrics/profiles remain
+labelled "demo / illustrative"; the app itself runs on the real local API
+with seeded demo accounts.
 
-## Next (backend, not in this build)
+## Backend (built — v0.2.0)
 
-Accounts/auth, profile & job APIs, real matching engine, persistence.
+- [x] **B1. Auth** — register/login/logout, scrypt password hashing, hashed
+      session tokens (7-day expiry), role enforcement (candidate/company).
+- [x] **B2. Data layer** — `data/db.json` store with atomic writes, seeded on
+      first run (2 demo users, 5 candidates, 3 companies, 5 jobs).
+- [x] **B3. Profiles & jobs APIs** — candidate/company profile upsert, job
+      create/list/search/close with ownership checks.
+- [x] **B4. Matching engine** — skills 70 + experience 20 + location/remote 10,
+      with evidence strings and skill gaps for every score.
+- [x] **B5. Applications & messaging** — apply (duplicate-safe), company
+      shortlist/hire/reject, candidate withdraw, user-to-user messages.
+- [x] **B6. App frontend** — `app.html` dashboards wired to the API; landing
+      page Login/Get Started now point to it.
+- [x] **B7. Tests** — `scripts/test-api.mjs`: 29 end-to-end checks against a
+      throwaway DB (auth, roles, matching, applications, messages, security).
+
+## Next (optional)
+
+Production database (SQLite/Postgres), email verification, password reset,
+pagination, deploy config.

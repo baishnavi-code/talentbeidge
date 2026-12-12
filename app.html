@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TalentBridge App — login, matches, jobs</title>
+  <meta name="description" content="TalentBridge app: sign in, build your profile, get evidence-based job matches, apply and message hiring teams.">
+  <meta name="theme-color" content="#080808">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF6B00'/%3E%3Cpath d='M7 22v-5.5A7.5 7.5 0 0 1 14.5 9h3a7.5 7.5 0 0 1 7.5 7.5V22M7 22h18' stroke='%23080808' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="app-header">
+    <div class="wrap app-header-inner">
+      <a class="brand" href="index.html" aria-label="TalentBridge — home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#FF6B00"/><path d="M7 22v-5.5A7.5 7.5 0 0 1 14.5 9h3a7.5 7.5 0 0 1 7.5 7.5V22M7 22h18" stroke="#080808" stroke-width="2.6" stroke-linecap="round" fill="none"/><path d="M12.5 22v-3.5a2.5 2.5 0 0 1 5 0V22" stroke="#080808" stroke-width="2" stroke-linecap="round" fill="none" opacity=".45"/></svg>
+        <span class="brand-word">TalentBridge</span>
+      </a>
+      <nav class="app-nav" aria-label="App">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <span class="user-chip" id="user-chip" hidden>
+          <span id="user-chip-name"></span>
+          <button class="btn btn-outline btn-sm" id="logout-btn" type="button">Log out</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap app-main">
+      <p class="banner" id="app-msg" role="status" hidden></p>
+
+      <!-- ============ AUTH VIEW ============ -->
+      <section id="auth-view" hidden>
+        <div class="auth-grid">
+          <div class="auth-copy">
+            <p class="section-kicker">05 / App</p>
+            <h1>Your next match starts with your skills.</h1>
+            <p>Create an account, build an evidence-based profile, and get ranked
+               matches — with the reasoning (and the gaps) shown for every score.</p>
+            <div class="demo-box">
+              <p class="demo-box-title">Demo accounts (local)</p>
+              <button class="btn btn-outline" id="demo-candidate-btn" type="button">Sign in as demo candidate</button>
+              <button class="btn btn-outline" id="demo-company-btn" type="button">Sign in as demo company</button>
+              <p class="demo-box-note">Aarav Rao (candidate) · Northstar Labs hiring (company)<br>Password for both: <code>demo1234</code></p>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="tabs" role="tablist" aria-label="Authentication">
+              <button class="tab is-active" id="tab-login" type="button" role="tab" aria-selected="true">Login</button>
+              <button class="tab" id="tab-register" type="button" role="tab" aria-selected="false">Register</button>
+            </div>
+
+            <form id="login-form" class="form">
+              <label>Email<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+              <label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="••••••••"></label>
+              <button class="btn btn-primary form-submit" type="submit">Login</button>
+            </form>
+
+            <form id="register-form" class="form" hidden>
+              <label>Full name<input name="name" type="text" required autocomplete="name" placeholder="Your name"></label>
+              <label>Email<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+              <label>Password (min. 6 characters)<input name="password" type="password" required minlength="6" autocomplete="new-password"></label>
+              <label>I am a
+                <select name="role" id="register-role">
+                  <option value="candidate">Job seeker</option>
+                  <option value="company">Company / hiring team</option>
+                </select>
+              </label>
+              <label id="company-name-field" hidden>Company name<input name="companyName" type="text" placeholder="Acme Inc."></label>
+              <button class="btn btn-primary form-submit" type="submit">Create account</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ APP VIEW ============ -->
+      <section id="app-view" hidden>
+        <div class="dash-head">
+          <div>
+            <p class="section-kicker" id="dash-kicker">Dashboard</p>
+            <h1 id="dash-title">Welcome</h1>
+          </div>
+          <p class="dash-stats" id="dash-stats"></p>
+        </div>
+
+        <!-- Candidate dashboard -->
+        <div id="candidate-dash" hidden>
+          <section class="panel-card dash-section" aria-labelledby="profile-title">
+            <h2 id="profile-title">Your profile</h2>
+            <form id="profile-form" class="form-grid">
+              <label>Full name<input name="name" type="text"></label>
+              <label>Headline<input name="headline" type="text" placeholder="Senior frontend engineer"></label>
+              <label>Years of experience<input name="yearsExp" type="number" min="0" step="1"></label>
+              <label>Location<input name="location" type="text" placeholder="Bengaluru / Remote"></label>
+              <label class="check-label"><input name="remote" type="checkbox"> Open to remote work</label>
+              <label class="wide">Bio<textarea name="bio" rows="3" placeholder="What you build, what you are known for…"></textarea></label>
+              <label class="wide">Skills — one per line as “Name: years”, e.g. <code>React: 6</code>
+                <textarea name="skills" rows="4" placeholder="React: 6&#10;TypeScript: 5&#10;Design systems: 4"></textarea>
+              </label>
+              <button class="btn btn-primary" type="submit">Save profile</button>
+            </form>
+          </section>
+
+          <section class="dash-section" aria-labelledby="matches-title">
+            <h2 id="matches-title">Recommended jobs <span class="section-note">ranked by the match engine</span></h2>
+            <div class="card-grid" id="job-matches"><p class="muted">Loading matches…</p></div>
+          </section>
+
+          <section class="dash-section" aria-labelledby="my-apps-title">
+            <h2 id="my-apps-title">My applications</h2>
+            <div id="my-apps"><p class="muted">No applications yet.</p></div>
+          </section>
+        </div>
+
+        <!-- Company dashboard -->
+        <div id="company-dash" hidden>
+          <section class="panel-card dash-section" aria-labelledby="company-title">
+            <h2 id="company-title">Company profile</h2>
+            <form id="company-form" class="form-grid">
+              <label>Company name<input name="name" type="text"></label>
+              <label>Industry<input name="industry" type="text" placeholder="SaaS, fintech…"></label>
+              <label>Size<input name="size" type="text" placeholder="11–50"></label>
+              <label>Location<input name="location" type="text"></label>
+              <label>Website<input name="website" type="text" placeholder="https://…"></label>
+              <button class="btn btn-primary" type="submit">Save company</button>
+            </form>
+          </section>
+
+          <section class="panel-card dash-section" aria-labelledby="post-job-title">
+            <h2 id="post-job-title">Post a job</h2>
+            <form id="job-form" class="form-grid">
+              <label>Job title<input name="title" type="text" required placeholder="Senior Frontend Engineer"></label>
+              <label>Location<input name="location" type="text" placeholder="Remote / Bengaluru"></label>
+              <label>Minimum years<input name="minYears" type="number" min="0" step="1" value="3"></label>
+              <label>Salary min<input name="salaryMin" type="number" min="0" step="1000"></label>
+              <label>Salary max<input name="salaryMax" type="number" min="0" step="1000"></label>
+              <label class="check-label"><input name="remote" type="checkbox" checked> Remote role</label>
+              <label class="wide">Required skills — “Name: min years” per line
+                <textarea name="skills" rows="3" placeholder="React: 3&#10;TypeScript: 2"></textarea>
+              </label>
+              <label class="wide">Description<textarea name="description" rows="3"></textarea></label>
+              <button class="btn btn-primary" type="submit">Publish job</button>
+            </form>
+          </section>
+
+          <section class="dash-section" aria-labelledby="my-jobs-title">
+            <h2 id="my-jobs-title">My jobs</h2>
+            <div id="my-jobs"><p class="muted">No jobs yet — post your first one above.</p></div>
+          </section>
+
+          <section class="dash-section" id="ranked-section" aria-labelledby="ranked-title" hidden>
+            <h2 id="ranked-title">Ranked candidates</h2>
+            <div id="ranked-candidates"></div>
+          </section>
+
+          <section class="dash-section" aria-labelledby="company-apps-title">
+            <h2 id="company-apps-title">Applications received</h2>
+            <div id="company-apps"><p class="muted">No applications yet.</p></div>
+          </section>
+        </div>
+
+        <!-- Shared messages -->
+        <section class="panel-card dash-section" id="messages-section" aria-labelledby="messages-title">
+          <h2 id="messages-title">Messages</h2>
+          <div id="message-list"><p class="muted">No messages yet.</p></div>
+          <form id="message-form" class="form-grid message-form">
+            <label>Send to
+              <select name="recipientUserId" id="msg-recipient" required></select>
+            </label>
+            <label class="wide">Message<textarea name="body" rows="2" required placeholder="Hi — your profile is a strong fit for…"></textarea></label>
+            <button class="btn btn-primary" type="submit">Send message</button>
+          </form>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> TalentBridge · Local backend build — data stays in <code>data/db.json</code> on this machine.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

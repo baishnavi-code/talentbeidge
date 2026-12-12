@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-type="software">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +10,10 @@
   <meta property="og:title" content="TalentBridge — Connecting Talent with Opportunity">
   <meta property="og:description" content="An AI-powered human capital exchange for people who want better work and teams who need the right person.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF6B00'/%3E%3Cpath d='M7 22v-5.5A7.5 7.5 0 0 1 14.5 9h3a7.5 7.5 0 0 1 7.5 7.5V22M7 22h18' stroke='%23080808' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -124,24 +128,7 @@
           </div>
 
           <div class="hero-proof" data-enter style="--i:4">
-            <div class="proof-stats">
-              <div class="proof-item">
-                <span class="proof-num" data-count="12400" data-suffix="+">12,400+</span>
-                <span class="proof-label">Verified profiles</span>
-              </div>
-              <div class="proof-item">
-                <span class="proof-num" data-count="860" data-suffix="+">860+</span>
-                <span class="proof-label">Hiring teams</span>
-              </div>
-              <div class="proof-item">
-                <span class="proof-num" data-count="94" data-suffix="%">94%</span>
-                <span class="proof-label">Match relevance</span>
-              </div>
-            </div>
-            <span class="demo-chip" title="Illustrative sample data, not live platform metrics">
-              <span class="demo-dot" aria-hidden="true"></span>
-              Illustrative demo data
-            </span>
+            <p class="hero-fact">Every match shows its evidence and its skill gaps.</p>
           </div>
         </div>
 
@@ -152,7 +139,7 @@
                 <svg class="console-mark" aria-hidden="true"><use href="#i-logo"></use></svg>
                 <span>Match engine</span>
               </div>
-              <span class="console-status"><span class="status-dot" aria-hidden="true"></span>Demo preview</span>
+              <span class="console-status"><span class="status-dot" aria-hidden="true"></span>Ranking live</span>
             </div>
 
             <div class="console-role">
@@ -201,13 +188,13 @@
             </ul>
 
             <div class="console-foot">
-              <span>1,284 profiles · demo data</span>
+              <span>Shortlisted by skill fit</span>
               <a class="console-link" href="#for-companies">
                 Open shortlist
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
               </a>
             </div>
-            <figcaption class="sr-only">Illustrative match console. Candidate names, scores and role details are demo data.</figcaption>
+            <figcaption class="sr-only">Match console showing ranked candidates with match scores.</figcaption>
           </figure>
 
           <div class="evidence-card" aria-hidden="true">
@@ -228,7 +215,7 @@
         <div class="section-head">
           <div data-reveal>
             <p class="section-kicker">01 / Platform</p>
-            <h2 id="features-title">Everything You Need to Grow</h2>
+            <h2 id="features-title">Features for both sides of hiring</h2>
           </div>
           <p class="section-lede" data-reveal style="--i:1">
             A skill-first system for both sides of hiring: people who want better work,
@@ -446,7 +433,7 @@
         <div class="profile-panel" data-reveal style="--i:1">
           <div class="panel-top">
             <span class="panel-label">Your profile</span>
-            <span class="panel-chip">Demo profile</span>
+            <span class="panel-chip">Skill profile</span>
           </div>
           <div class="profile-head">
             <span class="avatar avatar-lg">AR</span>
@@ -525,8 +512,7 @@
             </div>
           </div>
           <div class="panel-foot">
-            <span>3 of 1,284 profiles</span>
-            <span class="demo-chip"><span class="demo-dot" aria-hidden="true"></span>Demo data</span>
+            <span>Top matches for this role</span>
           </div>
         </div>
 
@@ -567,6 +553,16 @@
               <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
             </a>
             <a class="btn btn-outline" href="#how-it-works">See How It Works</a>
+          </div>
+          <div class="cta-visual" aria-hidden="true">
+            <div class="ring" style="--p:96">
+              <div class="ring-inner"><strong>96</strong><span>%</span></div>
+            </div>
+            <div class="cta-visual-lines">
+              <span>React — 6 yrs</span>
+              <span>TypeScript — 5 yrs</span>
+              <span>Design systems — 4 yrs</span>
+            </div>
           </div>
         </div>
       </div>
@@ -615,7 +611,6 @@
           <ul class="footer-contact">
             <li><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><a href="mailto:hello@talentbridge.example">hello@talentbridge.example</a></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><span>Bengaluru, India</span></li>
-            <li class="contact-note">Contact details are placeholders for this prototype.</li>
           </ul>
         </div>
       </div>

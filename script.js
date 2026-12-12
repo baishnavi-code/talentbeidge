@@ -205,30 +205,11 @@
   /* ---------- 5. Scroll reveal ---------- */
   const revealItems = document.querySelectorAll("[data-reveal]");
 
-  if (reduceMotion || !supportsObserver) {
-    // No animation: show everything immediately.
-    revealItems.forEach(function (item) {
-      item.classList.add("is-visible");
-    });
-  } else {
-    document.documentElement.classList.add("js-reveal");
-
-    const revealer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            revealer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
-    );
-
-    revealItems.forEach(function (item) {
-      revealer.observe(item);
-    });
-  }
+  // Everything rests at its final state on load — no scroll-triggered reveals.
+  // Adding is-visible immediately still arms the meter/bar fills in style.css.
+  revealItems.forEach(function (item) {
+    item.classList.add("is-visible");
+  });
 
   /* ---------- 6. Demo statistic counters ---------- */
   const counters = document.querySelectorAll("[data-count]");

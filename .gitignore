@@ -6,5 +6,6 @@ Thumbs.db
 data/*.json
 data/*.tmp
 .vercel/
+.taste-skill/
 
 .vercel

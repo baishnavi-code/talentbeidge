@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-type="software">
 <head>
+  <script>document.documentElement.classList.add("m-enter");</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TalentBridge — AI-powered talent matching</title>
@@ -98,7 +99,7 @@
 
   <main id="main">
     <!-- ============ HERO ============ -->
-    <section class="hero" id="home" aria-labelledby="hero-title">
+    <section class="hero" id="home" aria-labelledby="hero-title" data-enter>
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow" data-enter style="--i:0">
@@ -339,7 +340,7 @@
         <div class="section-head">
           <div data-reveal>
             <p class="section-kicker">02 / How it works</p>
-            <h2 id="how-title">Your Journey Starts Here</h2>
+            <h2 id="how-title">Three steps to a match</h2>
           </div>
           <p class="section-lede" data-reveal style="--i:1">
             Three steps from a blank profile to a conversation with the right team.
@@ -360,7 +361,7 @@
               <div class="mini-strength"><span>Profile strength</span><strong>82%</strong></div>
               <div class="mini-bar"><span style="--val:82%"></span></div>
             </div>
-            <h3>Create Your Profile</h3>
+            <h3>Your profile</h3>
             <p>Add your skills, experience and the kind of work you want next. The more evidence you give, the sharper your matches.</p>
           </article>
 
@@ -379,7 +380,7 @@
                 </div>
               </div>
             </div>
-            <h3>AI Finds Your Match</h3>
+            <h3>Your ranked matches</h3>
             <p>The match engine compares your profile with open roles and ranks the ones where your skills carry the most weight.</p>
           </article>
 
@@ -400,7 +401,7 @@
                 </div>
               </div>
             </div>
-            <h3>Connect and Grow</h3>
+            <h3>Your first conversation</h3>
             <p>Start a conversation with a team that fits, then use your skill gaps as a map for what to learn next.</p>
           </article>
         </div>
@@ -412,7 +413,7 @@
       <div class="wrap split">
         <div class="split-copy" data-reveal>
           <p class="section-kicker">03 / For job seekers</p>
-          <h2 id="seekers-title">Your Skills Deserve the Right Opportunity</h2>
+          <h2 id="seekers-title">Your skills, matched to open roles</h2>
           <p class="split-lede">
             Stop guessing which roles are worth your time. See where your experience
             actually fits, and what to build next.
@@ -518,7 +519,7 @@
 
         <div class="split-copy" data-reveal style="--i:1">
           <p class="section-kicker">04 / For companies</p>
-          <h2 id="companies-title">Discover the Talent You Need</h2>
+          <h2 id="companies-title">Shortlists ranked by skill fit</h2>
           <p class="split-lede">
             Brief the match engine once. Get a shortlist ranked by evidence, with the
             reasoning behind every score.
@@ -544,7 +545,7 @@
         <div class="cta-panel" data-reveal>
           <div class="cta-copy">
             <p class="section-kicker">Start here</p>
-            <h2 id="get-started-title">Make Your Next Move a Better Match.</h2>
+            <h2 id="get-started-title">Get matched by your skills</h2>
             <p>Whether you are looking for the next role or the next hire, start with skills, not keywords.</p>
           </div>
           <div class="cta-actions">
@@ -558,6 +559,7 @@
             <div class="ring" style="--p:96">
               <div class="ring-inner"><strong>96</strong><span>%</span></div>
             </div>
+            <svg class="icon cta-visual-icon" aria-hidden="true"><use href="#i-check"></use></svg>
             <div class="cta-visual-lines">
               <span>React — 6 yrs</span>
               <span>TypeScript — 5 yrs</span>

@@ -1,0 +1,17 @@
+[
+  {
+    "check": "scroll-reveal",
+    "target": "span.feature-icon",
+    "reason": "Hover colour/background transition on the icon; all scroll-reveal code was removed in round 1 and content rests visible on load"
+  },
+  {
+    "check": "scroll-reveal",
+    "target": "section#for-seekers",
+    "reason": "Hover colour transition on the primary button while the checker frames the section; no scroll-triggered animation remains in script.js"
+  },
+  {
+    "check": "scroll-reveal",
+    "target": "section#for-companies",
+    "reason": "Hover colour transition on the primary button while the checker frames the section; no scroll-triggered animation remains in script.js"
+  }
+]

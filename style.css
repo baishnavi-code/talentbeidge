@@ -510,10 +510,12 @@ body.menu-open .site-header {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: clamp(40px, 5vw, 72px);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
   align-items: center;
 }
+
+.hero-copy { grid-column: 1 / 7; }
 
 .eyebrow {
   display: inline-flex;
@@ -642,8 +644,8 @@ body.menu-open .site-header {
   flex-direction: column;
   gap: 12px;
   width: 100%;
-  max-width: 540px;
-  justify-self: end;
+  max-width: none;
+  grid-column: 7 / 13;
   padding: 12px 0 20px;
 }
 
@@ -1014,7 +1016,17 @@ body.menu-open .site-header {
 /* ============ 09. FEATURES ============ */
 .section {
   position: relative;
+  height: calc(var(--h, 1) * 100svh);
   padding: clamp(84px, 11vh, 126px) 0;
+  scroll-margin-top: 84px;
+}
+
+#features { --h: 2; }
+
+@media (max-width: 1024px) {
+  #how-it-works,
+  #for-seekers,
+  #for-companies { --h: 2; }
 }
 
 .section-head {
@@ -1058,7 +1070,8 @@ body.menu-open .site-header {
   font-size: 14.5px;
   line-height: 1.7;
   color: var(--ink-2);
-  justify-self: end;
+  justify-self: start;
+  grid-column: 1;
 }
 
 .feature-grid {
@@ -1723,10 +1736,14 @@ body.menu-open .site-header {
 /* ============ 11. JOB SEEKERS ============ */
 .split {
   display: grid;
-  grid-template-columns: minmax(0, 1.03fr) minmax(0, 0.97fr);
-  gap: clamp(40px, 6vw, 78px);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
   align-items: center;
 }
+
+.split-copy { grid-column: 1 / 7; }
+.profile-panel,
+.shortlist-panel { grid-column: 7 / 13; }
 
 .split-copy h2 {
   max-width: 15ch;
@@ -1975,9 +1992,8 @@ body.menu-open .site-header {
   border-bottom: 1px solid var(--line);
 }
 
-.split-reverse {
-  grid-template-columns: minmax(0, 0.97fr) minmax(0, 1.03fr);
-}
+/* One split line page-wide: text left, visual right — never mirrored. */
+.split-reverse .split-copy { order: -1; }
 
 .panel-filters {
   display: flex;
@@ -2156,6 +2172,8 @@ body.menu-open .site-header {
   background: #0a0a0b;
 }
 
+.cta-visual-icon { width: 22px; height: 22px; color: var(--orange); flex: none; }
+
 .cta-visual .ring { width: 72px; height: 72px; }
 .cta-visual .ring::before { inset: 5px; }
 .cta-visual .ring-inner strong { font-size: 18px; }
@@ -2172,11 +2190,16 @@ body.menu-open .site-header {
 
 .footer-main {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.05fr);
-  gap: 36px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
   padding-bottom: 44px;
   border-bottom: 1px solid var(--line);
 }
+
+.footer-brand { grid-column: 1 / 6; }
+.footer-main > *:nth-child(2) { grid-column: 6 / 8; }
+.footer-main > *:nth-child(3) { grid-column: 8 / 10; }
+.footer-main > *:nth-child(4) { grid-column: 10 / 13; }
 
 .footer-brand .brand {
   margin-bottom: 15px;
@@ -2518,8 +2541,11 @@ html.js-reveal [data-reveal].is-visible {
   }
 
   .footer-main {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 0.8fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
+
+  .footer-main > *:nth-child(2) { grid-column: 6 / 10; }
+  .footer-main > *:nth-child(3) { grid-column: 10 / 13; }
 
   .footer-main .footer-col:last-child {
     grid-column: 1 / -1;
@@ -2551,9 +2577,16 @@ html.js-reveal [data-reveal].is-visible {
 /* Hero and split sections stack */
 @media (max-width: 980px) {
   .hero {
-    min-height: auto;
+    min-height: 100svh;
     padding: 118px 0 60px;
   }
+
+  .hero-copy,
+  .hero-visual { grid-column: 1 / -1; }
+
+  .split-copy,
+  .profile-panel,
+  .shortlist-panel { grid-column: 1 / -1; }
 
   .hero-grid {
     grid-template-columns: 1fr;
@@ -2635,7 +2668,7 @@ html.js-reveal [data-reveal].is-visible {
   }
 
   .feature-stage {
-    height: 184px;
+    height: 148px;
   }
 
   .match-ui {
@@ -2650,7 +2683,7 @@ html.js-reveal [data-reveal].is-visible {
   .steps {
     grid-template-columns: 1fr;
     border-top: 0;
-    margin-left: 7px;
+    margin-left: 0;
   }
 
   .step {
@@ -2699,6 +2732,9 @@ html.js-reveal [data-reveal].is-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px 28px;
   }
+
+  .footer-main > *:nth-child(n) { grid-column: auto; }
+  .footer-main .footer-brand { grid-column: 1 / -1; }
 
   .footer-main .footer-col:last-child {
     grid-column: 1 / -1;
@@ -2971,7 +3007,7 @@ html.js-reveal [data-reveal].is-visible {
   }
 
   .steps {
-    margin-left: 5px;
+    margin-left: 0;
   }
 
   .step-top {

@@ -3,13 +3,18 @@
 import { readFile, writeFile, rename, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { buildSeed } from "./seed.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+// On Vercel the project filesystem is read-only; /tmp is the only writable
+// location (ephemeral per warm instance — this demo DB re-seeds on cold start).
 export const DB_PATH = process.env.TALENTBRIDGE_DB
   ? join(process.env.TALENTBRIDGE_DB)
-  : join(root, "data", "db.json");
+  : process.env.VERCEL
+    ? join(tmpdir(), "talentbridge-db.json")
+    : join(root, "data", "db.json");
 
 class Store {
   constructor() {

@@ -6,3 +6,5 @@ Thumbs.db
 data/*.json
 data/*.tmp
 .vercel/
+
+.vercel
